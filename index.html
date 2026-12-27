@@ -1,1 +1,1994 @@
+<!DOCTYPE html>
+<html lang="es" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://lh3.googleusercontent.com">
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+  <link rel="dns-prefetch" href="https://tile.openstreetmap.org">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+  <meta name="theme-color" content="#F5F5F7">
+  <title>La Casa Del Pavo</title>
+  <meta name="description" content="Catálogo de La Casa Del Pavo. Arma tu pedido y envíalo por WhatsApp.">
+  <link rel="icon" type="image/png" href="/favicon.png?v=1">
+  <link rel="apple-touch-icon" href="/favicon.png?v=1">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:site_name" content="La Casa Del Pavo">
+  <meta property="og:title" content="La Casa Del Pavo">
+  <meta property="og:description" content="Catálogo de La Casa Del Pavo. Arma tu pedido y envíalo por WhatsApp.">
+  <meta property="og:url" content="https://lacasadelpavo.github.io/">
+  <meta property="og:image" content="https://lacasadelpavo.github.io/preview.png?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://script.google.com">
+  <link rel="preconnect" href="https://script.googleusercontent.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous" media="print" onload="this.media='all'">
+  <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+  <script>
+    (function () {
+      var oscuro = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-tema', oscuro ? 'oscuro' : 'claro');
+    })();
+  </script>
+  <script>
+/* Pide a Drive la imagen ya reducida: https://lh3.googleusercontent.com/d/ID  ->  ...ID=w300 */ window.imgTam = function (url, w) { if (!url) return url; return /^https:\/\/lh3\.googleusercontent\.com\/d\/[^=?&#]+$/.test(url) ? url + '=w' + w : url; };
+</script>
+  <style>
+    <link rel="stylesheet" href="estilos.css?v=1">
+  </style>
+</head>
+<body>
+  <div class="ptr-indicador" id="ptrIndicador" aria-hidden="true">
+    <svg class="ptr-icono" id="ptrIcono" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    <div class="iosActivity pequena" id="ptrSpinner" style="display:none;" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <span id="ptrTexto">Desliza para actualizar</span>
+  </div>
 
+  <div class="loaderInicialApple" id="loaderInicialApple" aria-live="polite">
+    <div class="capsulaLoaderApple">
+      <div class="iosActivity" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <span>Cargando experiencia...</span>
+    </div>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-locate" viewBox="0 0 24 24"><path d="M20 4L4.5 10.6l6.4 2.5 2.5 6.4z"/></symbol>
+      <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4.2L16.3 4.5a2.1 2.1 0 0 1 3 3L8 18.8z"/><path d="M14.5 6.3l3.2 3.2"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="card" id="cardPrincipal">
+    <div class="barraSuperior">
+      <a href="#" id="btnIrWhatsapp" class="btnBackWa">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        <span>Ir a WhatsApp</span>
+      </a>
+
+      <button type="button" id="btnVolverInicio" class="btnVolverInicio" style="display:none;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        <span>Inicio</span>
+      </button>
+
+      <button type="button" id="btnTema" aria-label="Cambiar tema">
+        <svg class="ic icSol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="ic icLuna" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+
+    <img class="logo" id="logoCabecera" src="" alt="Logo">
+
+    <section id="vistaInicio" class="vistaPagina activa">
+      <h1>¿En qué te ayudamos?</h1>
+      <p class="subtituloInicio">Toca una opción para continuar</p>
+
+      <div class="menuPrincipal">
+        <button type="button" id="btnIrCatalogo" class="tarjetaOpcion">
+          <div class="iconoOpcion azul">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </div>
+          <div class="textoOpcion">
+            <span class="tituloOpcion">Ver Catálogo</span>
+            <span class="descOpcion">Arma tu lista de pedido y consulta precios</span>
+          </div>
+          <svg class="chevOpcion" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+
+        <button type="button" id="btnIrMapa" class="tarjetaOpcion">
+          <div class="iconoOpcion verde">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <div class="textoOpcion">
+            <span class="tituloOpcion">¿Llegamos a tu dirección?</span>
+            <span class="descOpcion">Consulta zonas de envío y tarifas</span>
+          </div>
+          <svg class="chevOpcion" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+
+        <a href="#" id="btnIrPaginaWebInicio" target="_blank" rel="noopener noreferrer" class="tarjetaOpcion" style="display:none;">
+          <div class="iconoOpcion logoEmpresa" id="contenedorLogoWeb">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          </div>
+          <div class="textoOpcion">
+            <span class="tituloOpcion">Ir a la página web</span>
+            <span class="descOpcion">Conoce más sobre nosotros y haz tu pedido</span>
+          </div>
+          <svg class="chevOpcion" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+
+        <button type="button" id="btnDondeEncuentro" class="tarjetaOpcion" aria-expanded="false" aria-controls="acordeonMapa">
+          
+          <div class="iconoOpcion rojo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11.5a7 7 0 0 0-14 0C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          </div>
+          
+          <div class="textoOpcion">
+            <span class="tituloOpcion">¿Dónde los encuentro?</span>
+            <span class="descOpcion" id="descDondeEncuentro">Ver ubicación exacta en el mapa</span>
+          </div>
+          <svg class="chevOpcion" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+
+        <div class="acordeonPanel" id="acordeonMapa">
+          <div class="acordeonClip">
+            <div class="listaSedesContainer" id="listaSedesContainer"></div>
+          </div>
+        </div>
+        <button type="button" id="btnAbrirAsistente" class="tarjetaOpcion pildoraAsistente">
+          <div class="iconoOpcion azul">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icoAsistente">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" y1="19" x2="12" y2="23"/>
+              <line x1="8" y1="23" x2="16" y2="23"/>
+            </svg>
+          </div>
+          <div class="textoOpcion">
+            <span class="tituloOpcion">Asistente de voz</span>
+            <span class="descOpcion">Pregúntame o arma tu pedido hablando</span>
+          </div>
+          <svg class="chevOpcion" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section id="vistaMapa" class="vistaPagina">
+      <h1>Cobertura de envío</h1>
+      <div class="subtituloWrap" id="subtituloWrap">
+        <span class="subtituloSlot">Verifica si llegamos hasta tu dirección</span>
+      </div>
+
+      <div class="switchContenedor">
+        <div class="liquidSwitch" id="switchCobertura" role="tablist" aria-label="Tipo de envío">
+          <div class="liquidThumb" id="liquidThumb"></div>
+
+          <button type="button" class="liquidOpcion activa" role="tab" aria-selected="true" data-modo="regional">
+            <svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.5a7 7 0 0 0-14 0C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            <span>Regional</span>
+          </button>
+
+          <button type="button" class="liquidOpcion" role="tab" aria-selected="false" data-modo="nacional">
+            <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            <span>Nacional</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bloqueModo" id="bloqueRegional">
+        <div class="bloqueModoClip">
+          <label class="etiquetaCampo" for="direccionFinal">Tu dirección:</label>
+          <div class="campoDireccion" id="campoDireccion">
+            <div class="filaInputDireccion">
+              <input type="text" id="direccionFinal" class="inputDirBase" readonly placeholder='Elige "Mi Ubicación" o "Quiero armarla"'>
+              <button type="button" id="btnLimpiarDir" class="btnLimpiarDirBase" aria-label="Quitar dirección" title="Quitar dirección">×</button>
+              <button type="button" id="btnValidarDir" class="btnValidarBase">Validar</button>
+            </div>
+            <div class="accionesDireccion">
+              <button type="button" id="btnUsarUbicacion" class="pilDir pilUbicacion">
+                <svg class="ic"><use href="#i-locate"/></svg><span>Mi Ubicación</span>
+              </button>
+              <button type="button" id="btnDireccionManual" class="pilDir pilManual">
+                <svg class="ic"><use href="#i-pencil"/></svg><span>Quiero armarla</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="msjUbicacion" class="msjDirStatus"></div>
+          <div id="resultadosDireccion" class="listaSugerenciasDir"></div>
+
+          <div class="cuerpoArmador" id="cuerpoArmador">
+            <div class="cuerpoClip">
+              <div class="constructorDireccion">
+                <div class="filaDireccion">
+                  <select id="tipoVia" class="selVia">
+                    <option value="Carrera">Carrera</option>
+                    <option value="Calle">Calle</option>
+                    <option value="Avenida">Avenida</option>
+                    <option value="Avenida Carrera">Av. Carrera</option>
+                    <option value="Avenida Calle">Av. Calle</option>
+                    <option value="Transversal">Transversal</option>
+                    <option value="Diagonal">Diagonal</option>
+                    <option value="Circular">Circular</option>
+                    <option value="Circunvalar">Circunvalar</option>
+                    <option value="Autopista">Autopista</option>
+                  </select>
+                  <input type="number" id="numeroVia" class="inpNum" min="1" max="222" inputmode="numeric">
+                  <select id="letraVia" class="selLetra"><option value=""></option></select>
+                  <span class="divisor">|</span>
+                  <label class="toggleSwitch"><input type="checkbox" id="chkBis">Bis</label>
+                  <span class="divisor">|</span>
+                  <label class="toggleSwitch"><input type="checkbox" id="chkSur">Sur</label>
+                </div>
+                <div class="filaDireccion">
+                  <span class="signo">#</span>
+                  <input type="number" id="numeroPlaca1" class="inpNum" min="1" max="222" inputmode="numeric">
+                  <select id="letraPlaca1" class="selLetra"><option value=""></option></select>
+                  <span class="signo">-</span>
+                  <select id="numeroPlaca2" class="selPlaca2"><option value=""></option></select>
+                  <span class="divisor">|</span>
+                  <label class="toggleSwitch"><input type="checkbox" id="chkEste">Este</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="msjCobertura"></div>
+
+      <div class="mapaWrapRelativo">
+        <div class="pildoraCargaMapa" id="pildoraCargaMapa">
+          <div class="iosActivity pequena" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <span>Cargando zonas...</span>
+        </div>
+        <div id="mapaCobertura" class="mapaCobertura"></div>
+      </div>
+
+      <div class="leyendaMapa" id="leyendaMapa" style="display:none;"></div>
+
+      <div class="bloqueModo" id="bloqueCundinamarca">
+        <div class="bloqueModoClip">
+          <div class="seccionCundi" id="seccionCundiWrap" style="display:none;">
+            <div class="cabeceraListaIos">
+              <span>Municipios Cundinamarca</span>
+              <button type="button" class="btnAccionCabecera" id="btnVolverBogota" style="display:none;">Ver Bogotá</button>
+            </div>
+
+            <div class="liquidSwitch triple" id="switchCundi" role="tablist" aria-label="Zonas de Cundinamarca" style="margin-bottom:12px;">
+              <div class="liquidThumb sinSeleccion" id="thumbCundi"></div>
+            </div>
+
+            <div class="bloqueModo oculto" id="panelMunicipiosCundi">
+              <div class="bloqueModoClip">
+                <div class="bannerCondicionesCundi" id="bannerCondicionesCundi"></div>
+                <div class="contenedorScrollLista" id="listaMunicipiosCundi"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bloqueModo oculto" id="bloqueNacional">
+        <div class="bloqueModoClip">
+          <div class="seccionNacional">
+            <div class="cabeceraListaIos">
+              <span>Ciudades con envío nacional</span>
+              <button type="button" class="btnAccionCabecera" id="btnVerTodasCiudades">Ver todas</button>
+            </div>
+            <div class="contenedorScrollLista" id="listaCiudadesIos"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="botonesExternos" id="botonesExternos"></div>
+    </section>
+
+    <section id="vistaCatalogo" class="vistaPagina">
+      <div class="visor-header-fullscreen">
+        <div class="visor-brand-compact">
+          <img id="logoVisorCatalogo" src="" alt="La Casa Del Pavo" class="visor-logo-mini">
+          <span class="visor-titulo-compact">Catálogo · La Casa Del Pavo</span>
+        </div>
+
+        <button type="button" id="btnMinimizarFs" class="btn-minimizar-fs" aria-label="Minimizar pantalla">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 14h4a2 2 0 0 1 2 2v4" />
+            <path d="M20 10h-4a2 2 0 0 1-2-2V4" />
+            <path d="M14 20v-4a2 2 0 0 1 2-2h4" />
+            <path d="M10 4v4a2 2 0 0 1-2 2H4" />
+          </svg>
+          <span>Minimizar</span>
+        </button>
+      </div>
+
+      <h1 class="tituloNormalCatalogo">Nuestro Catálogo</h1>
+
+      <div class="switchCatalogoWrap">
+        <div class="liquidSwitch" id="switchModoCatalogo" role="tablist" aria-label="Formato del catálogo">
+          <div class="liquidThumb" id="thumbCatalogo"></div>
+
+          <button type="button" class="liquidOpcion activa" role="tab" aria-selected="true" data-vista-cat="lista">
+            <svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+            <span>Lista Interactiva</span>
+          </button>
+
+          <button type="button" class="liquidOpcion" role="tab" aria-selected="false" data-vista-cat="pdf">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>Catálogo PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- SUB-VISTA 1: LISTA INTERACTIVA DE PRODUCTOS Y LISTA DE PEDIDO -->
+      <div id="bloqueCatalogoLista" class="panelCatalogoInteractivo entraSuave">
+        <div class="buscadorCatalogoWrap">
+          <svg class="icBuscar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="search" id="inputBuscarProducto" enterkeyhint="search" placeholder="Buscar producto (ej: pechuga, pavo, pernil...)" autocomplete="off">
+          <button type="button" id="btnLimpiarBusqueda" class="btnLimpiarBusqueda" aria-label="Limpiar búsqueda">×</button>
+        </div>
+
+        <div class="filtrosCategorias" id="filtrosCategorias"></div>
+
+        <div class="listaProductosMarco" id="listaProductosMarco">
+          <div class="estadoVisor">
+            <div class="iosActivity" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <span>Cargando lista de precios...</span>
+          </div>
+        </div>
+
+        <!-- BARRA FLOTANTE DE LISTA DE PEDIDO -->
+        <div class="barraFlotanteLista" id="barraFlotanteLista">
+          <div class="infoBarraLista">
+            <span class="conteoBarraLista" id="lblConteoLista">0 artículos en tu lista</span>
+            <span class="totalBarraLista" id="lblTotalBarraLista">Total aprox. ~$0</span>
+          </div>
+          <button type="button" id="btnAbrirModalPedido" class="btnAbrirListaPedido">
+            <span>Revisar lista</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- SUB-VISTA 2: CATÁLOGO PDF ORIGINAL -->
+      <div id="bloqueCatalogoPdf" class="entraSuave" style="display:none;">
+        <p class="subtitleCatalogo">Pellizca para hacer zoom y desliza libremente</p>
+
+        <div class="barraControles">
+          <div class="grupoZoom">
+            <button type="button" class="btnControl" id="btnZoomOut" aria-label="Alejar" title="Alejar">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M5 12h14"/></svg>
+            </button>
+            <span class="nivelZoom" id="lblZoom">100%</span>
+            <button type="button" class="btnControl" id="btnZoomIn" aria-label="Acercar" title="Acercar">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <button type="button" class="btnControl" id="btnZoomReset" title="Ajustar al ancho">100%</button>
+          </div>
+
+          <span class="indicadorPaginas" id="lblPaginas"></span>
+        </div>
+
+        <div class="visorContenedorRelativo">
+          <button type="button" id="btnFullscreenCatalogo" class="burbuja-fullscreen-pdf" title="Pantalla completa" aria-label="Pantalla completa">
+            <svg viewBox="0 0 24 24">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+              <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+              <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+              <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+            </svg>
+            <span>Pantalla completa</span>
+          </button>
+
+          <div class="visorMarco" id="visorMarco">
+            <div class="listaHojas" id="listaHojas">
+              <div class="estadoVisor" id="estadoVisor">
+                <div class="iosActivity" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i><i></i>
+                  <i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+                <span>Cargando catálogo...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accionesPie" id="accionesPie"></div>
+    </section>
+  </div>
+
+  <!-- MODAL DETALLE DE PRODUCTO (MENÚ SUPERPUESTO ESTILO APPLE) -->
+  <div class="overlaySheetPedido" id="overlayDetalleProducto" role="dialog" aria-modal="true" aria-labelledby="tituloDetalleProd">
+    <div class="modalSheetPedido">
+      <div class="sheetHeader">
+        <div class="sheetHeaderTitulos">
+          <h2 id="tituloDetalleProd">Detalle del producto</h2>
+          <span id="subtituloDetalleProd">Categoría</span>
+        </div>
+        <button type="button" id="btnCerrarDetalleProd" class="btnCerrarSheet" aria-label="Cerrar">×</button>
+      </div>
+
+      <div class="sheetBodyScroll" id="bodyDetalleProd"></div>
+
+      <div class="sheetFooter" id="footerDetalleProd"></div>
+    </div>
+  </div>
+
+  <!-- MODAL SCROLLEABLE: LISTA DE PEDIDO Y DATOS DE ENTREGA -->
+  <div class="overlaySheetPedido" id="overlaySheetPedido" role="dialog" aria-modal="true" aria-labelledby="tituloSheetPedido">
+    <div class="modalSheetPedido">
+      <div class="sheetHeader">
+        <div class="sheetHeaderTitulos">
+          <h2 id="tituloSheetPedido">Tu lista de pedido</h2>
+          <span id="subtituloSheetPedido">Revisa los artículos seleccionados</span>
+        </div>
+        <button type="button" id="btnCerrarSheetPedido" class="btnCerrarSheet" aria-label="Cerrar">×</button>
+      </div>
+
+      <div class="sheetBodyScroll" id="sheetBodyScroll">
+        <!-- PASO 1: REVISIÓN DE ARTÍCULOS -->
+        <div id="pasoRevisionLista" class="entraSuave" style="display:flex; flex-direction:column; gap:12px;">
+          <div id="contenedorItemsModal" style="display:flex; flex-direction:column; gap:8px;"></div>
+
+          <div class="resumenTotalesBox" id="resumenPaso1"></div>
+
+          <div class="errorFormInline" id="avisoMinimoPedido" role="alert"></div>
+
+          <div class="avisoInformativoBox">
+            Los valores de los productos por peso son aproximados y se confirman al momento de pesar tu pedido.
+          </div>
+        </div>
+
+        <!-- PASO 2: FORMULARIO DE ENTREGA Y VALIDACIÓN EN MAPA -->
+        <div id="pasoFormularioPedido" class="entraSuave" style="display:none; flex-direction:column; gap:13px;">
+          <div class="campoFormGroup">
+            <label for="pedNombreCompleto">Nombre completo *</label>
+            <input type="text" id="pedNombreCompleto" class="inputFormApple" placeholder="Ej: Juan Carlos Pérez Gómez" autocomplete="name">
+          </div>
+
+          <div class="campoFormGroup">
+            <label for="pedNumeroDoc">Documento de identidad *</label>
+            <div class="gridDocRow">
+              <select id="pedTipoDoc" class="selectFormApple" aria-label="Tipo de documento">
+                <option value="C.C.">C.C.</option>
+                <option value="C.E.">C.E.</option>
+                <option value="NIT">NIT</option>
+                <option value="P.P.">P.P.</option>
+              </select>
+              <input type="text" id="pedNumeroDoc" class="inputFormApple" placeholder="Ej: 1.088.345.998" inputmode="numeric">
+            </div>
+          </div>
+
+          <div class="campoFormGroup">
+            <label for="pedCelular">Número de contacto (WhatsApp) *</label>
+            <input type="tel" id="pedCelular" class="inputFormApple" placeholder="Ej: 350 227 8899" inputmode="tel" autocomplete="tel">
+          </div>
+
+          <!-- SELECTOR DE DIRECCIÓN CON VALIDACIÓN EN MAPA -->
+          <div class="campoFormGroup">
+            <label>Dirección de entrega (validada en mapa) *</label>
+
+            <!-- Vista de dirección ya guardada -->
+            <div id="boxDireccionGuardada" class="tarjetaDireccionGuardada" style="display:none;">
+              <div class="dirGuardadaInfo">
+                <span class="dirGuardadaPrincipal" id="lblDirGuardadaTexto"></span>
+                <span class="dirGuardadaZona" id="lblDirGuardadaZona"></span>
+              </div>
+              <button type="button" id="btnCambiarDirForm" class="btnCambiarDirForm">Cambiar</button>
+            </div>
+
+            <!-- Selector interactivo de dirección -->
+            <div id="boxSelectorDireccionForm">
+              <div class="campoDireccion" id="campoDireccionForm">
+                <div class="filaInputDireccion">
+                  <input type="text" id="direccionFinalForm" class="inputDirBase" readonly placeholder='Elige "Mi Ubicación" o "Quiero armarla"'>
+                  <button type="button" id="btnLimpiarDirForm" class="btnLimpiarDirBase" aria-label="Quitar dirección" title="Quitar dirección">×</button>
+                  <button type="button" id="btnValidarDirForm" class="btnValidarBase">Validar</button>
+                </div>
+                <div class="accionesDireccion">
+                  <button type="button" id="btnUsarUbicacionForm" class="pilDir pilUbicacion">
+                    <svg class="ic"><use href="#i-locate"/></svg><span>Mi Ubicación</span>
+                  </button>
+                  <button type="button" id="btnDireccionManualForm" class="pilDir pilManual">
+                    <svg class="ic"><use href="#i-pencil"/></svg><span>Quiero armarla</span>
+                  </button>
+                </div>
+              </div>
+
+              <div id="msjUbicacionForm" class="msjDirStatus"></div>
+              <div id="resultadosDireccionForm" class="listaSugerenciasDir"></div>
+
+              <div class="cuerpoArmador" id="cuerpoArmadorForm">
+                <div class="cuerpoClip">
+                  <div class="constructorDireccion">
+                    <div class="filaDireccion">
+                      <select id="tipoViaForm" class="selVia">
+                        <option value="Carrera">Carrera</option>
+                        <option value="Calle">Calle</option>
+                        <option value="Avenida">Avenida</option>
+                        <option value="Avenida Carrera">Av. Carrera</option>
+                        <option value="Avenida Calle">Av. Calle</option>
+                        <option value="Transversal">Transversal</option>
+                        <option value="Diagonal">Diagonal</option>
+                        <option value="Circular">Circular</option>
+                        <option value="Circunvalar">Circunvalar</option>
+                        <option value="Autopista">Autopista</option>
+                      </select>
+                      <input type="number" id="numeroViaForm" class="inpNum" min="1" max="222" inputmode="numeric">
+                      <select id="letraViaForm" class="selLetra"><option value=""></option></select>
+                      <span class="divisor">|</span>
+                      <label class="toggleSwitch"><input type="checkbox" id="chkBisForm">Bis</label>
+                      <span class="divisor">|</span>
+                      <label class="toggleSwitch"><input type="checkbox" id="chkSurForm">Sur</label>
+                    </div>
+                    <div class="filaDireccion">
+                      <span class="signo">#</span>
+                      <input type="number" id="numeroPlaca1Form" class="inpNum" min="1" max="222" inputmode="numeric">
+                      <select id="letraPlaca1Form" class="selLetra"><option value=""></option></select>
+                      <span class="signo">-</span>
+                      <select id="numeroPlaca2Form" class="selPlaca2"><option value=""></option></select>
+                      <span class="divisor">|</span>
+                      <label class="toggleSwitch"><input type="checkbox" id="chkEsteForm">Este</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="miniMapaForm" class="miniMapaValidacionForm"></div>
+            </div>
+          </div>
+
+          <div class="campoFormGroup">
+            <label for="pedComplementoDir">Dato complementario del domicilio (obligatorio) *</label>
+            <input type="text" id="pedComplementoDir" class="inputFormApple" placeholder="Ej: Apto. 101, T. 45 / Casa 12 / Interior 3">
+          </div>
+
+          <div class="resumenTotalesBox" id="resumenPaso2"></div>
+
+          <div class="errorFormInline" id="errorFormPedido"></div>
+        </div>
+      </div>
+
+      <div class="sheetFooter" id="sheetFooter">
+        <!-- Footer Paso 1 -->
+        <div id="footerPaso1" class="filaBotonesSheet entraSuave">
+          <button type="button" id="btnPedirMasInfoLista" class="btnSecundarioSheet">Solicitar info</button>
+          <button type="button" id="btnIniciarPedidoLista" class="btnPrimarioSheet">Iniciar pedido</button>
+        </div>
+
+        <!-- Footer Paso 2 -->
+        <div id="footerPaso2" class="entraSuave" style="display:none; flex-direction:column; gap:8px;">
+          <button type="button" id="btnConfirmarEnviarWa" class="btnPrimarioSheet">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.5 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.4zM12 21.8c-1.8 0-3.5-.5-5.1-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 0 1 2.2 12c0-5.4 4.4-9.8 9.8-9.8 2.6 0 5.1 1 6.9 2.9a9.8 9.8 0 0 1 2.9 6.9c0 5.4-4.4 9.8-9.8 9.8zm5.4-7.3c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+            <span>Confirmar y enviar a WhatsApp</span>
+          </button>
+          <button type="button" id="btnVolverRevisionLista" class="btnSecundarioSheet" style="height:38px; font-size:13px;">
+            ← Volver a revisar productos
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlayAlerta" id="overlayAlerta" role="dialog" aria-modal="true" aria-labelledby="tituloAlerta">
+    <div class="modalAlerta">
+      <div class="iconoAlerta ok" id="iconoAlerta"></div>
+      <h3 id="tituloAlerta"></h3>
+      <p id="textoAlerta"></p>
+      <button type="button" class="btnCerrarAlerta" id="btnCerrarAlerta">Entendido</button>
+    </div>
+  </div>
+  <!-- ===== ASISTENTE DE VOZ ===== -->
+  <div class="overlayAsistente" id="overlayAsistente" role="dialog" aria-modal="true" aria-label="Asistente de voz">
+    <div class="sheetAsistente">
+      <div class="headAsistente">
+        <h3>Asistente de voz</h3>
+        <button type="button" class="btnCerrarAsist" id="btnCerrarAsist" aria-label="Cerrar asistente">×</button>
+      </div>
+      <div id="avatarChatAsistente" class="avatarSkinAsistente skin-normal" aria-hidden="true">
+        <div class="ojosAvatar">
+          <span class="ojoAvatar"></span>
+          <span class="ojoAvatar"></span>
+        </div>
+      </div>
+      <div class="chatAsistente" id="chatAsistente">
+        <div class="msgAsist bot">¡Hola! Toca el micrófono y dime qué producto buscas o cómo te puedo ayudar.</div>
+      </div>
+
+      <div class="zonaVozAsist">
+        <button type="button" class="btnMicAsist" id="btnMicAsist" aria-label="Hablar">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="23"/>
+            <line x1="8" y1="23" x2="16" y2="23"/>
+          </svg>
+        </button>
+        <span class="estadoAsist" id="estadoAsist">Toca para hablar</span>
+        <button type="button" class="btnToggleTeclado" id="btnToggleTeclado">Prefiero escribir</button>
+
+        <div class="filaTecladoAsist" id="filaTecladoAsist">
+          <input type="text" id="inputTextoAsist" placeholder="Escribe tu pregunta...">
+          <button type="button" id="btnEnviarTextoAsist">Enviar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="zonaPapeleraBurbuja" id="zonaPapeleraBurbuja" aria-hidden="true">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="3 6 5 6 21 6"/>
+      <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+      <path d="M10 11v6M14 11v6"/>
+    </svg>
+  </div>
+  <div class="focoAsistente" id="focoAsistente" aria-hidden="true"></div>
+  <div class="focoAsistenteEtiqueta" id="focoAsistenteEtiqueta" aria-hidden="true"></div>
+  <div class="nubeAsistente" id="nubeAsistente" aria-live="polite"></div>
+  <button type="button" class="burbujaAsistente" id="burbujaAsistente" aria-label="Abrir asistente">
+    <span class="burbujaOjos" aria-hidden="true"><i></i><i></i></span>
+  </button>
+  <script>
+    <script src="app.js?v=1"></script>
+  </script>
+  <script>
+(function () {
+  /* ===== 1) Fade-in de imágenes ===== */
+  var SEL = '.logo, .visor-logo-mini, .prodImg, .detalleProdImgWrap img, .pinLogoMapa img';
+  document.documentElement.classList.add('js-img');
+
+  function lista(img) {
+    if (img.classList.contains('img-lista')) return;
+    var listo = function () { img.classList.add('img-lista'); };
+    if (img.decode) { img.decode().then(listo, listo); } else { listo(); }
+  }
+
+  // Las imágenes que se crean después (lista, detalle, pines) también pasan por aquí
+  document.addEventListener('load', function (e) {
+    var t = e.target;
+    if (t && t.tagName === 'IMG' && t.matches(SEL)) lista(t);
+  }, true);
+
+  document.addEventListener('error', function (e) {
+    var t = e.target;
+    if (!t || t.tagName !== 'IMG' || !t.matches(SEL)) return;
+    // Si la versión reducida (=w300) falla, reintenta una vez con la original (Parte 3, paso 1)
+    if (/=w\d+$/.test(t.src) && !t.dataset.reint) {
+      t.dataset.reint = '1';
+      e.stopImmediatePropagation();
+      t.src = t.src.replace(/=w\d+$/, '');
+      return;
+    }
+    t.classList.add('img-lista');
+  }, true);
+
+  function marcarConSrc() {
+    var imgs = document.querySelectorAll(SEL);
+    for (var i = 0; i < imgs.length; i++) {
+      if (imgs[i].getAttribute('src') && imgs[i].complete) lista(imgs[i]);
+    }
+  }
+  marcarConSrc();
+  // Red de seguridad: ninguna imagen con src se queda invisible
+  setTimeout(function () {
+    var imgs = document.querySelectorAll(SEL);
+    for (var i = 0; i < imgs.length; i++) {
+      if (imgs[i].getAttribute('src')) imgs[i].classList.add('img-lista');
+    }
+  }, 8000);
+
+  /* ===== 2) Barra superior anclada (Parte 2) ===== */
+  var barra = document.querySelector('.barraSuperior');
+  if (barra) {
+    var anclada = false, pendiente = false;
+    var actualizar = function () {
+      pendiente = false;
+      var tope = parseFloat(getComputedStyle(barra).top) || 0;
+      var ahora = window.scrollY > 4 && barra.getBoundingClientRect().top <= tope + 0.5;
+      if (ahora !== anclada) { anclada = ahora; barra.classList.toggle('anclada', ahora); }
+    };
+    window.addEventListener('scroll', function () {
+      if (!pendiente) { pendiente = true; requestAnimationFrame(actualizar); }
+    }, { passive: true });
+    window.addEventListener('resize', actualizar, { passive: true });
+    actualizar();
+  }
+})();
+</script>
+<script>
+(function () {
+  var reducir = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  // Vibración corta por paso (solo Android; en iPhone no hace nada)
+  window.vibrarPaso = function (idx, ultimo, agotado) {
+    try {
+      if (!navigator.vibrate) return;
+      if (agotado) navigator.vibrate([8, 45, 8]);                    // doble toque suave = agotado
+      else if (idx === 0 || idx === ultimo) navigator.vibrate(16);   // tope del slider
+      else navigator.vibrate(8);                                     // "clic" por cada paso
+    } catch (e) {}
+  };
+
+  // Pulso con resorte (cancela el anterior si cambias rápido)
+  window.pulsoSuave = function (el) {
+    if (!el || !el.animate || reducir || document.documentElement.classList.contains('modo-eficiencia')) return;
+    if (el._pulso) el._pulso.cancel();
+    el._pulso = el.animate(
+      [{ transform: 'scale(1)' }, { transform: 'scale(1.1)', offset: 0.35 }, { transform: 'scale(1)' }],
+      { duration: 260, easing: 'cubic-bezier(.25, 1.1, .45, 1)' }
+    );
+  };
+
+  // El precio "corre" desde el valor anterior hasta el nuevo
+  window.animarPrecio = function (el, desde, hasta, formato) {
+    if (!el) return;
+    if (el._rafPrecio) cancelAnimationFrame(el._rafPrecio);
+    const esEficiencia = document.documentElement.classList.contains('modo-eficiencia');
+    if (reducir || esEficiencia || desde === hasta) { el.textContent = formato(hasta); return; }
+    var t0 = performance.now(), dur = 220;
+    (function paso(ahora) {
+      var t = Math.min(1, (ahora - t0) / dur);
+      var e = 1 - Math.pow(1 - t, 3);                       // desacelera al final
+      el.textContent = formato(Math.round(desde + (hasta - desde) * e));
+      if (t < 1) el._rafPrecio = requestAnimationFrame(paso);
+    })(t0);
+  };
+})();
+</script>
+<script>
+(function () {
+  const root = document.documentElement;
+  const CLASE = 'modo-eficiencia';
+  let modoActivo = false;
+  let midiendo = false;
+
+  function setModo(activar) {
+    if (modoActivo === activar) return;
+    modoActivo = activar;
+    root.classList.toggle(CLASE, activar);
+    try {
+      sessionStorage.setItem('lcdp_eficiencia', activar ? '1' : '0');
+    } catch (e) {}
+  }
+
+  // 1. Si el usuario prefiere menos movimiento, activar siempre
+  const prefiereMenosMovimiento = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefiereMenosMovimiento) {
+    setModo(true);
+    return;
+  }
+
+  // 2. Recuperar estado previo de la sesión si ya se midió
+  try {
+    const guardado = sessionStorage.getItem('lcdp_eficiencia');
+    if (guardado === '1') setModo(true);
+  } catch (e) {}
+
+  // 3. Heurística rápida de hardware (gama baja típica: <= 4 núcleos o <= 4 GB RAM)
+  const ram = navigator.deviceMemory || 0;      // Solo Chrome/Android lo reporta
+  const cpu = navigator.hardwareConcurrency || 0;
+  if ((ram > 0 && ram <= 4) || (cpu > 0 && cpu <= 4)) {
+    setModo(true);
+  }
+
+  // 4. Medidor real de FPS (si es potente vuelve a la normalidad, si es lento se activa)
+  function medirFPS(duracionMs, alTerminar) {
+    if (midiendo || document.hidden) return;
+    midiendo = true;
+    let frames = 0;
+    const inicio = performance.now();
+
+    function tick(ahora) {
+      frames++;
+      const transcurrido = ahora - inicio;
+      if (transcurrido < duracionMs) {
+        requestAnimationFrame(tick);
+      } else {
+        const fps = (frames / transcurrido) * 1000;
+        midiendo = false;
+        alTerminar(fps);
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function evaluarRendimiento() {
+    medirFPS(1200, function (fps) {
+      if (fps < 44) {
+        // Celular lento o trabándose -> activar modo eficiencia
+        setModo(true);
+      } else if (fps >= 55 && modoActivo) {
+        // Celular potente / recuperó fluidez -> volver a la normalidad
+        setModo(false);
+      }
+    });
+  }
+
+  // Evaluar poco después de cargar (dejando pasar el loader inicial)
+  window.addEventListener('load', function () {
+    setTimeout(evaluarRendimiento, 1500);
+  });
+
+  // Volver a comprobar una sola vez al detectar el primer scroll real
+  let scrollEvaluado = false;
+  window.addEventListener('scroll', function () {
+    if (scrollEvaluado) return;
+    scrollEvaluado = true;
+    evaluarRendimiento();
+  }, { passive: true });
+})();
+</script>
+<script>
+(function () {
+  var overlay = document.getElementById('overlayAsistente');
+  var btnAbrir = document.getElementById('btnAbrirAsistente');
+  var btnCerrar = document.getElementById('btnCerrarAsist');
+  var burbuja = document.getElementById('burbujaAsistente');
+  var papelera = document.getElementById('zonaPapeleraBurbuja');
+  var chat = document.getElementById('chatAsistente');
+  var btnMic = document.getElementById('btnMicAsist');
+  var estado = document.getElementById('estadoAsist');
+  var btnTeclado = document.getElementById('btnToggleTeclado');
+  var filaTeclado = document.getElementById('filaTecladoAsist');
+  var inputTexto = document.getElementById('inputTextoAsist');
+  var btnEnviar = document.getElementById('btnEnviarTextoAsist');
+
+  if (!overlay) return;
+
+  var burbujaOcultaManual = false;
+  var estaSosteniendoBurbuja = false;
+
+  // Cambia aquí la skin cuando quieras: 'normal' | 'navidad' | 'halloween' | 'pavo'
+// Cambia aquí la skin cuando quieras: 'normal' | 'navidad' | 'halloween' | 'pavo'
+  var SKIN_ASISTENTE = 'normal';
+
+  function aplicarSkinAsistente(nombreSkin) {
+    var s = String(nombreSkin || 'normal').toLowerCase();
+    var clases = ['skin-normal', 'skin-navidad', 'skin-halloween', 'skin-pavo'];
+    var targets = [burbuja, document.getElementById('avatarChatAsistente')];
+    targets.forEach(function (el) {
+      if (!el) return;
+      clases.forEach(function (c) { el.classList.remove(c); });
+      el.classList.add('skin-' + s);
+    });
+  }
+  aplicarSkinAsistente(SKIN_ASISTENTE);
+  window.cambiarSkinAsistente = aplicarSkinAsistente;
+  // Cambia aquí la skin cuando quieras: 'normal' | 'navidad' | 'halloween' | 'pavo'
+  var SKIN_ASISTENTE = 'normal';
+
+  function aplicarSkinAsistente(nombreSkin) {
+    if (!burbuja) return;
+    burbuja.classList.remove('skin-normal', 'skin-navidad', 'skin-halloween', 'skin-pavo');
+    var s = String(nombreSkin || 'normal').toLowerCase();
+    burbuja.classList.add('skin-' + s);
+
+    if (s === 'pavo') {
+      // Toma automáticamente la misma imagen de alta calidad que ya carga tu cabecera
+      var logoSrc = (typeof CONFIG_INICIAL !== 'undefined' && CONFIG_INICIAL.logoUrl)
+        ? CONFIG_INICIAL.logoUrl
+        : (document.getElementById('logoCabecera') ? document.getElementById('logoCabecera').src : '');
+      if (logoSrc) {
+        burbuja.style.setProperty('--logo-pavo-url', 'url("' + logoSrc + '")');
+      }
+    }
+  }
+  aplicarSkinAsistente(SKIN_ASISTENTE);
+  window.cambiarSkinAsistente = aplicarSkinAsistente;
+
+  // Calcula la esquina fija visible incluso cuando el teclado está abierto
+  function obtenerPosicionFija() {
+    var vv = window.visualViewport;
+    var vw = vv ? vv.width : window.innerWidth;
+    var vh = vv ? vv.height : window.innerHeight;
+    var offsetTop = vv ? vv.offsetTop : 0;
+    var margenDerecho = 16;
+    var margenInferior = (vv && vv.height < window.innerHeight - 100) ? 16 : 84;
+    return {
+      x: vw - 56 - margenDerecho,
+      y: offsetTop + vh - 56 - margenInferior
+    };
+  }
+
+  function irAPosicionFija(animar) {
+    if (!burbuja) return;
+    var pos = obtenerPosicionFija();
+    burbuja.classList.remove('arrastrando', 'imantada');
+    if (animar) burbuja.classList.add('volviendo');
+    else burbuja.classList.remove('volviendo');
+    burbuja.style.left = pos.x + 'px';
+    burbuja.style.top = pos.y + 'px';
+    burbuja.style.right = 'auto';
+    burbuja.style.bottom = 'auto';
+  }
+
+  // Detecta si el usuario está en la pantalla de Inicio (donde ya está el botón principal)
+  function estaEnInicio() {
+    if (!btnAbrir) return false;
+    var rect = btnAbrir.getBoundingClientRect();
+    var estilo = window.getComputedStyle(btnAbrir);
+    return estilo.display !== 'none' && estilo.visibility !== 'hidden' && rect.width > 0 && rect.height > 0;
+  }
+
+  function actualizarVisibilidadBurbuja() {
+  if (!burbuja || estaSosteniendoBurbuja) return;
+  var modalAbierto = overlay.classList.contains('activo');
+  if (!modalAbierto && !burbujaOcultaManual && !estaEnInicio()) {
+    if (!burbuja.classList.contains('guiando') && !nubeEl.classList.contains('visible')) {
+      irAPosicionFija(false);
+    }
+    burbuja.classList.add('visible');
+  } else if (modalAbierto || estaEnInicio()) {
+    burbuja.classList.remove('visible');
+  }
+}
+
+  function abrirAsistente() {
+    burbujaOcultaManual = false;
+    overlay.classList.add('activo');
+    if (burbuja) burbuja.classList.remove('visible');
+  }
+
+  function minimizarABurbuja() {
+    overlay.classList.remove('activo');
+    burbujaOcultaManual = false;
+    detenerVoz();
+    if (burbuja) {
+      irAPosicionFija(false);
+      burbuja.classList.add('visible');
+    }
+  }
+
+  function eliminarBurbuja() {
+    overlay.classList.remove('activo');
+    burbujaOcultaManual = true;
+    detenerVoz();
+    if (burbuja) burbuja.classList.remove('visible', 'arrastrando', 'imantada', 'volviendo');
+    if (papelera) papelera.classList.remove('visible', 'activa');
+  }
+
+  if (btnAbrir) btnAbrir.addEventListener('click', abrirAsistente);
+  if (btnCerrar) btnCerrar.addEventListener('click', minimizarABurbuja);
+  overlay.addEventListener('click', function (e) {
+    if (e.target === overlay) minimizarABurbuja();
+  });
+
+  // Ajusta la altura de la burbuja automáticamente cuando se abre o cierra el teclado
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', function () {
+      if (burbuja && burbuja.classList.contains('visible') && !burbuja.classList.contains('arrastrando')) {
+        irAPosicionFija(true);
+      }
+    });
+    window.visualViewport.addEventListener('scroll', function () {
+      if (burbuja && burbuja.classList.contains('visible') && !burbuja.classList.contains('arrastrando')) {
+        irAPosicionFija(false);
+      }
+    });
+  }
+  window.addEventListener('resize', function () {
+    if (burbuja && burbuja.classList.contains('visible') && !burbuja.classList.contains('arrastrando')) {
+      irAPosicionFija(false);
+    }
+  });
+
+  // Revisa automáticamente los cambios de vista para mostrar la burbuja fuera de Inicio
+  setInterval(actualizarVisibilidadBurbuja, 350);
+
+  // ===== Arrastrar burbuja + efecto imán + vibración háptica + retorno fijo =====
+  if (burbuja && papelera) {
+    var arrastrando = false, movio = false, imantada = false, offX = 0, offY = 0, pId = null;
+
+    function centroPapelera() {
+      var r = papelera.getBoundingClientRect();
+      return { cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
+    }
+
+    function vibrarHaptico() {
+      if (navigator.vibrate) {
+        try { navigator.vibrate(18); } catch (err) {}
+      }
+    }
+
+    burbuja.addEventListener('pointerdown', function (e) {
+      estaSosteniendoBurbuja = true;
+      arrastrando = true;
+      movio = false;
+      imantada = false;
+      pId = e.pointerId;
+      var rect = burbuja.getBoundingClientRect();
+      offX = e.clientX - rect.left;
+      offY = e.clientY - rect.top;
+      burbuja.classList.remove('volviendo');
+      burbuja.setPointerCapture(pId);
+    });
+
+    burbuja.addEventListener('pointermove', function (e) {
+      if (!arrastrando || e.pointerId !== pId) return;
+      if (!movio) {
+        movio = true;
+        burbuja.classList.add('arrastrando');
+        papelera.classList.add('visible');
+      }
+
+      var cp = centroPapelera();
+      var dist = Math.hypot(e.clientX - cp.cx, e.clientY - cp.cy);
+      var cerca = imantada ? dist < 96 : dist < 76; // Histéresis para despegar suave
+
+      if (cerca) {
+        if (!imantada) {
+          imantada = true;
+          vibrarHaptico();
+          burbuja.classList.add('imantada');
+          papelera.classList.add('activa');
+        }
+        // Se pega suavemente al centro de la papelera mientras el usuario no suelte
+        burbuja.style.left = (cp.cx - 28) + 'px';
+        burbuja.style.top = (cp.cy - 28) + 'px';
+      } else {
+        if (imantada) {
+          imantada = false;
+          burbuja.classList.remove('imantada');
+          papelera.classList.remove('activa');
+        }
+        var nx = Math.max(8, Math.min(window.innerWidth - 64, e.clientX - offX));
+        var ny = Math.max(8, Math.min(window.innerHeight - 64, e.clientY - offY));
+        burbuja.style.left = nx + 'px';
+        burbuja.style.top = ny + 'px';
+      }
+      burbuja.style.right = 'auto';
+      burbuja.style.bottom = 'auto';
+    });
+
+    function soltarBurbuja(e) {
+      if (!arrastrando || e.pointerId !== pId) return;
+      arrastrando = false;
+      estaSosteniendoBurbuja = false;
+      var borrar = movio && imantada;
+      imantada = false;
+      burbuja.classList.remove('arrastrando', 'imantada');
+      papelera.classList.remove('visible', 'activa');
+
+      if (!movio) {
+        abrirAsistente();
+      } else if (borrar) {
+        vibrarHaptico();
+        eliminarBurbuja();
+      } else {
+        // Si la suelta en cualquier otro lado, vuelve animada a su lugar fijo
+        irAPosicionFija(true);
+      }
+    }
+
+    burbuja.addEventListener('pointerup', soltarBurbuja);
+    burbuja.addEventListener('pointercancel', soltarBurbuja);
+  }
+
+  if (btnTeclado) {
+    btnTeclado.addEventListener('click', function () {
+      var activo = filaTeclado.classList.toggle('activo');
+      btnTeclado.textContent = activo ? 'Ocultar teclado' : 'Prefiero escribir';
+      if (activo && inputTexto) {
+        setTimeout(function () {
+          inputTexto.focus();
+        }, 120);
+      } else if (inputTexto) {
+        inputTexto.blur();
+      }
+    });
+  }
+
+  function agregarMsg(texto, tipo) {
+    var div = document.createElement('div');
+    div.className = 'msgAsist ' + tipo;
+    div.textContent = texto;
+    chat.appendChild(div);
+    chat.scrollTop = chat.scrollHeight;
+  }
+  var audioActualAsist = null;
+  var onFinVozActual = null;
+
+  function detenerVoz() {
+    onFinVozActual = null;
+    if (audioActualAsist) {
+      try { audioActualAsist.pause(); audioActualAsist.onended = null; } catch (e) {}
+      audioActualAsist = null;
+    }
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+  }
+
+  function hablarConNavegador(texto, alTerminar) {
+    if (!('speechSynthesis' in window)) {
+      if (alTerminar) setTimeout(alTerminar, Math.max(2400, texto.length * 60));
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      var ut = new SpeechSynthesisUtterance(texto);
+      ut.lang = 'es-CO';
+      ut.rate = 1.02;
+      ut.onend = function () { if (alTerminar) alTerminar(); };
+      ut.onerror = function () { if (alTerminar) alTerminar(); };
+      window.speechSynthesis.speak(ut);
+    } catch (e) {
+      if (alTerminar) alTerminar();
+    }
+  }
+
+  function hablarTexto(texto, alTerminar) {
+    var limpio = String(texto || '').trim();
+    if (!limpio) {
+      if (alTerminar) alTerminar();
+      return;
+    }
+    detenerVoz();
+    onFinVozActual = alTerminar || null;
+
+    var terminar = function () {
+      var cb = onFinVozActual;
+      onFinVozActual = null;
+      if (cb) cb();
+    };
+
+    if (typeof llamarAppsScript === 'function') {
+      llamarAppsScript('tts', { texto: limpio })
+        .then(function (res) {
+          if (res && res.ok && res.base64) {
+            var mime = res.mime || 'audio/mp3';
+            audioActualAsist = new Audio('data:' + mime + ';base64,' + res.base64);
+            audioActualAsist.onended = terminar;
+            audioActualAsist.onerror = function () { hablarConNavegador(limpio, terminar); };
+            audioActualAsist.play().catch(function () {
+              hablarConNavegador(limpio, terminar);
+            });
+          } else {
+            hablarConNavegador(limpio, terminar);
+          }
+        })
+        .catch(function () {
+          hablarConNavegador(limpio, terminar);
+        });
+    } else {
+      hablarConNavegador(limpio, terminar);
+    }
+  }
+
+  function hablarYMostrarNubePorFrases(frases, porVoz, alTerminarTodo) {
+    if (!Array.isArray(frases) || !frases.length) {
+      if (alTerminarTodo) alTerminarTodo();
+      return;
+    }
+    var idx = 0;
+    function siguiente() {
+      if (idx >= frases.length) {
+        if (alTerminarTodo) alTerminarTodo();
+        return;
+      }
+      var item = frases[idx++];
+      var txt = typeof item === 'string' ? item : item.texto;
+      var sel = typeof item === 'string' ? null : item.sel;
+      var lbl = typeof item === 'string' ? '' : (item.label || '');
+
+      if (sel) {
+        senalarElemento(sel, lbl, 0, txt);
+      } else if (nubeEl && burbuja && !overlay.classList.contains('activo') && !burbujaOcultaManual && !estaEnInicio()) {
+        if (!burbuja.classList.contains('visible')) irAPosicionFija(false);
+        burbuja.classList.add('visible', 'guiando');
+        posicionarBurbujaYNube(burbuja.getBoundingClientRect(), txt);
+      }
+
+      if (porVoz) {
+        hablarTexto(txt, function () {
+          focoTimerSeq.push(setTimeout(siguiente, 180));
+        });
+      } else {
+        var durLectura = Math.max(2800, Math.min(7000, txt.length * 70));
+        focoTimerSeq.push(setTimeout(siguiente, durLectura));
+      }
+    }
+    siguiente();
+  }
+
+  function normalizarSimple(s) {
+    return String(s || '')
+      .toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[¿?¡!.,;:]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  var esperandoCiudadCobertura = false;
+  // ===== Motor de Spotlight + Burbujita flotante + Nube + Autoscroll con retorno =====
+  var focoEl = document.getElementById('focoAsistente');
+  var focoLbl = document.getElementById('focoAsistenteEtiqueta');
+  var nubeEl = document.getElementById('nubeAsistente');
+  var focoTimerSeq = [];
+  var focoTargetActual = null;
+  var focoRaf = 0;
+  var scrollPrevioMuestra = null;
+  var enModoGuia = false;
+
+  function ocultarNube() {
+    if (!nubeEl) return;
+    nubeEl.classList.remove('visible');
+  }
+
+  function posicionarBurbujaYNube(rectTarget, textoNube) {
+    if (!burbuja) return;
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+    var bSize = 56;
+    var margen = 14;
+    var gap = 12;
+
+    // Decidir si hay más espacio arriba o abajo del botón resaltado
+    var espacioArriba = rectTarget.top;
+    var espacioAbajo = vh - rectTarget.bottom;
+    var colocarArriba = espacioArriba >= espacioAbajo;
+
+    // Colocar la burbuja alineada a la derecha o al centro, fuera del botón
+    var bx = Math.max(margen, Math.min(vw - bSize - margen, rectTarget.right - bSize));
+    var by = colocarArriba
+      ? Math.max(margen, rectTarget.top - bSize - gap - 8)
+      : Math.min(vh - bSize - margen, rectTarget.bottom + gap + 8);
+
+    burbuja.classList.add('visible', 'guiando');
+    burbuja.classList.remove('arrastrando', 'imantada', 'volviendo');
+    burbuja.style.left = Math.round(bx) + 'px';
+    burbuja.style.top = Math.round(by) + 'px';
+    burbuja.style.right = 'auto';
+    burbuja.style.bottom = 'auto';
+
+    // Posicionar la nube a la izquierda de la burbuja (con respiro real)
+    if (nubeEl && textoNube) {
+      nubeEl.textContent = textoNube;
+      nubeEl.classList.remove('ladoDer');
+      nubeEl.classList.add('visible');
+
+      // Limitar ancho para que no choque con la burbuja ni se salga de pantalla
+      var maxAnchoNube = Math.max(150, bx - margen - gap);
+      nubeEl.style.maxWidth = Math.min(240, maxAnchoNube) + 'px';
+
+      var nw = nubeEl.offsetWidth || 180;
+      var nh = nubeEl.offsetHeight || 50;
+
+      var nx = bx - nw - gap;
+      if (nx < margen) {
+        // Si no cabe a la izquierda, la ponemos arriba/abajo alineada al borde derecho
+        nx = Math.max(margen, Math.min(vw - nw - margen, bx + bSize - nw));
+        var nyAlt = colocarArriba ? (by - nh - 10) : (by + bSize + 10);
+        nyAlt = Math.max(margen, Math.min(vh - nh - margen, nyAlt));
+        nubeEl.style.left = Math.round(nx) + 'px';
+        nubeEl.style.top = Math.round(nyAlt) + 'px';
+      } else {
+        var ny = by + (bSize / 2) - (nh / 2);
+        ny = Math.max(margen, Math.min(vh - nh - margen, ny));
+        nubeEl.style.left = Math.round(nx) + 'px';
+        nubeEl.style.top = Math.round(ny) + 'px';
+      }
+    }
+  }
+
+  function dividirTextoEnPedazos(texto) {
+    var limpio = String(texto || '').replace(/\s+/g, ' ').trim();
+    if (!limpio) return [];
+
+    // Protege los puntos de miles en precios ($12.000, $1.250.000) para que NO los corte
+    var protegido = limpio.replace(/(\d)\.(\d{3})/g, '$1\u00A7$2');
+    // Por si tiene dos puntos de miles ($1.250.000)
+    protegido = protegido.replace(/(\d)\.(\d{3})/g, '$1\u00A7$2');
+
+    var frases = protegido.match(/[^.!?]+[.!?]*/g) || [protegido];
+    var pedazos = [];
+
+    frases.forEach(function (f) {
+      var t = f.replace(/\u00A7/g, '.').trim();
+      if (!t) return;
+      if (t.length <= 90) {
+        pedazos.push(t);
+      } else {
+        var partes = t.split(/(?<=,)\s+/);
+        var actual = '';
+        partes.forEach(function (p) {
+          if ((actual + ' ' + p).trim().length <= 85) {
+            actual = (actual + ' ' + p).trim();
+          } else {
+            if (actual) pedazos.push(actual);
+            actual = p.trim();
+          }
+        });
+        if (actual) pedazos.push(actual);
+      }
+    });
+
+    return pedazos;
+  }
+
+  // Barrido lento suave dentro de un contenedor con scroll (catálogo, modal de detalle, etc.)
+  function hacerBarridoLento(contenedor, duracionMs) {
+    if (!contenedor) return;
+    var maxScroll = contenedor.scrollHeight - contenedor.clientHeight;
+    if (maxScroll <= 40) return; // Ya cabe todo en pantalla, no hace falta barrer
+
+    var dur = Math.max(2500, Math.min(duracionMs || 4500, 7000));
+    var inicio = performance.now();
+    var startY = contenedor.scrollTop;
+    var cancelado = false;
+
+    function cancelar() { cancelado = true; }
+    contenedor.addEventListener('touchstart', cancelar, { once: true, passive: true });
+    contenedor.addEventListener('wheel', cancelar, { once: true, passive: true });
+
+    function paso(ahora) {
+      if (cancelado) return;
+      var t = Math.min(1, (ahora - inicio) / dur);
+      // Desaceleración suave al inicio y al final
+      var ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      contenedor.scrollTop = startY + (maxScroll - startY) * ease;
+      if (t < 1) {
+        requestAnimationFrame(paso);
+      } else {
+        // Pausa breve abajo y vuelve arriba suavemente
+        focoTimerSeq.push(setTimeout(function () {
+          if (!cancelado) {
+            contenedor.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }, 700));
+      }
+    }
+    requestAnimationFrame(paso);
+  }
+
+  function mostrarNubeSola(texto, duracionMs) {
+    if (!nubeEl || !burbuja) return 0;
+    if (overlay.classList.contains('activo') || burbujaOcultaManual || estaEnInicio()) return 0;
+
+    var pedazos = dividirTextoEnPedazos(texto);
+    if (!pedazos.length) return 0;
+
+    // Asegura que la burbuja esté visible una sola vez, SIN recalcular/moverla en cada frase
+    if (!burbuja.classList.contains('visible')) {
+      irAPosicionFija(false);
+    }
+    burbuja.classList.add('visible', 'guiando');
+
+    var acumulado = 0;
+    // No cancelar focoTimerSeq para no borrar los pasos de la guía de botones
+
+    pedazos.forEach(function (parte) {
+      var esDatoClave = /m[íi]nim|env[íi]o|domicilio|whatsapp|horario|\$/i.test(parte);
+      // Más tiempo de lectura: ~85 ms por letra (mínimo 3.5 s, máximo 7.5 s)
+      var baseDur = Math.max(3500, Math.min(7500, parte.length * 85));
+      var dur = (pedazos.length === 1 && duracionMs)
+        ? Math.max(duracionMs, baseDur)
+        : (esDatoClave ? Math.max(5200, baseDur + 1200) : baseDur);
+
+      focoTimerSeq.push(setTimeout(function () {
+        if (focoTargetActual) return;
+        // Solo actualiza el texto y reposiciona la nube junto a la burbuja quieta
+        var r = burbuja.getBoundingClientRect();
+        posicionarBurbujaYNube(r, parte);
+      }, acumulado));
+
+      acumulado += dur;
+    });
+
+    focoTimerSeq.push(setTimeout(function () {
+      if (!focoTargetActual) {
+        ocultarNube();
+        burbuja.classList.remove('guiando');
+        burbuja.classList.add('volviendo');
+        void burbuja.offsetWidth;
+        irAPosicionFija(true);
+      }
+    }, acumulado + 150));
+
+    return acumulado;
+  }
+
+  function limpiarGuiaVisual(regresarScroll) {
+    focoTimerSeq.forEach(function (t) { clearTimeout(t); });
+    focoTimerSeq = [];
+    focoTargetActual = null;
+    if (focoRaf) { cancelAnimationFrame(focoRaf); focoRaf = 0; }
+    if (focoEl) focoEl.classList.remove('activo');
+    if (focoLbl) focoLbl.classList.remove('activo');
+    ocultarNube();
+
+    if (burbuja) {
+      if (!overlay.classList.contains('activo') && !burbujaOcultaManual && !estaEnInicio()) {
+        burbuja.classList.remove('guiando');
+        burbuja.classList.add('volviendo');
+        void burbuja.offsetWidth; // fuerza al navegador a animar el regreso
+        irAPosicionFija(true);
+      } else {
+        burbuja.classList.remove('guiando');
+      }
+    }
+
+    if (regresarScroll && scrollPrevioMuestra !== null) {
+      var destino = scrollPrevioMuestra;
+      scrollPrevioMuestra = null;
+      enModoGuia = false;
+      setTimeout(function () {
+        window.scrollTo({ top: destino, behavior: 'smooth' });
+      }, 120);
+    } else {
+      enModoGuia = false;
+      scrollPrevioMuestra = null;
+    }
+  }
+  window.detenerGuiaAsistente = function () {
+    detenerVoz();
+    limpiarGuiaVisual(false);
+  };
+  function posicionarFoco() {
+    if (!focoTargetActual || !focoEl) return;
+    var r = focoTargetActual.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) return;
+
+    var pad = 6;
+    var top = Math.max(4, r.top - pad);
+    var left = Math.max(4, r.left - pad);
+    var w = Math.min(window.innerWidth - 8, r.width + pad * 2);
+    var h = r.height + pad * 2;
+    var br = getComputedStyle(focoTargetActual).borderRadius || '16px';
+
+    focoEl.style.top = top + 'px';
+    focoEl.style.left = left + 'px';
+    focoEl.style.width = w + 'px';
+    focoEl.style.height = h + 'px';
+    focoEl.style.borderRadius = br === '0px' ? '16px' : br;
+
+    if (focoLbl && focoLbl.textContent) {
+      var lw = focoLbl.offsetWidth || 120;
+      var lx = Math.max(8, Math.min(window.innerWidth - lw - 8, left + w / 2 - lw / 2));
+      var ly = top > 44 ? top - 36 : top + h + 10;
+      focoLbl.style.left = lx + 'px';
+      focoLbl.style.top = ly + 'px';
+    }
+
+    posicionarBurbujaYNube(r, nubeEl ? nubeEl.textContent : '');
+  }
+
+  function senalarElemento(selectorOEl, etiqueta, duracionMs, textoNube) {
+    var el = typeof selectorOEl === 'string' ? document.querySelector(selectorOEl) : selectorOEl;
+    if (!el || !focoEl) return;
+
+    var r = el.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) return;
+
+    focoTargetActual = el;
+    // Autoscroll suave para mostrar el elemento
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' }); } catch (e) {}
+
+    if (focoLbl) {
+      focoLbl.textContent = etiqueta || '';
+      focoLbl.classList.toggle('activo', Boolean(etiqueta));
+    }
+
+    setTimeout(function () {
+      if (focoTargetActual !== el) return;
+      var rActual = el.getBoundingClientRect();
+      if (nubeEl && (textoNube || etiqueta)) {
+        nubeEl.textContent = textoNube || etiqueta;
+      }
+      posicionarFoco();
+      focoEl.classList.add('activo');
+      posicionarBurbujaYNube(rActual, textoNube || etiqueta);
+    }, 280);
+
+    if (duracionMs && duracionMs > 0) {
+      focoTimerSeq.push(setTimeout(function () {
+        if (focoTargetActual === el && !enModoGuia) {
+          limpiarGuiaVisual(true);
+        }
+      }, duracionMs));
+    }
+  }
+
+  // Secuencia guiada con autoscroll de muestra y retorno automático al finalizar
+  function ejecutarSecuenciaGuia(pasos) {
+    limpiarGuiaVisual(false);
+    scrollPrevioMuestra = window.scrollY;
+    enModoGuia = true;
+
+    var finTotal = 0;
+    pasos.forEach(function (p) {
+      var d = p.delay || 0;
+      var dur = p.dur || 2800;
+      if (d + dur > finTotal) finTotal = d + dur;
+
+      focoTimerSeq.push(setTimeout(function () {
+        senalarElemento(p.sel, p.label, 0, p.texto || p.label);
+      }, d));
+    });
+
+    // Al finalizar la última muestra, apaga el foco, vuelve la burbuja a su esquina y regresa al scroll original
+    focoTimerSeq.push(setTimeout(function () {
+      limpiarGuiaVisual(true);
+    }, finTotal + 350));
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!focoTargetActual) return;
+    if (focoRaf) cancelAnimationFrame(focoRaf);
+    focoRaf = requestAnimationFrame(posicionarFoco);
+  }, { passive: true });
+  window.addEventListener('resize', posicionarFoco, { passive: true });
+
+  // Si el usuario toca la pantalla para interactuar, se apaga la guía al instante (sin devolverle el scroll)
+  document.addEventListener('pointerdown', function () {
+    if (focoEl && focoEl.classList.contains('activo')) limpiarGuiaVisual(false);
+  }, true);
+  function responderAsist(texto, porVoz, minimizar, omitirNube) {
+    agregarMsg(texto, 'bot');
+    if (porVoz) hablarTexto(texto);
+    if (minimizar) {
+      minimizarABurbuja();
+      if (!omitirNube) {
+        // Muestra la nube escrita aunque NO haya audio
+        setTimeout(function () {
+          mostrarNubeSola(texto, 3600);
+        }, 220);
+      }
+    }
+  }
+
+  function buscarCoberturaPorTexto(baseTxt) {
+    var datos = (window.MapaApp && window.MapaApp.obtenerDatosCargados)
+      ? window.MapaApp.obtenerDatosCargados()
+      : { zonas: [], cundinamarca: [], nacionales: [] };
+
+    // 1. Bogotá
+    if (/\bbogota\b|\bcapital\b/.test(baseTxt)) {
+      var tarifaBog = (datos.zonas && datos.zonas.length && datos.zonas[0].tarifa)
+        ? datos.zonas[0].tarifa
+        : (Number(CONFIG_INICIAL.tarifaDefecto) || 12000);
+      return { tipo: 'bogota', nombre: 'Bogotá', tarifa: tarifaBog };
+    }
+
+    // 2. Cundinamarca / Aledañas (Sabana Norte, Sabana Occidente, Soacha)
+    var gruposCundi = datos.cundinamarca || [];
+    for (var i = 0; i < gruposCundi.length; i++) {
+      var g = gruposCundi[i];
+      var munis = g.municipios || [];
+      for (var j = 0; j < munis.length; j++) {
+        var m = munis[j];
+        var mNorm = normalizarSimple(m.nombre);
+        if (mNorm && baseTxt.indexOf(mNorm) !== -1) {
+          return { tipo: 'cundi', grupoIdx: i, grupo: g, muni: m };
+        }
+      }
+      var gNorm = normalizarSimple(g.nombre);
+      if (gNorm && baseTxt.indexOf(gNorm) !== -1 && munis.length > 0) {
+        return { tipo: 'cundi', grupoIdx: i, grupo: g, muni: munis[0] };
+      }
+    }
+
+    // 3. Nacionales
+    var nacionales = datos.nacionales || [];
+    for (var k = 0; k < nacionales.length; k++) {
+      var c = nacionales[k];
+      var cNorm = normalizarSimple(c.ciudad);
+      if (cNorm && baseTxt.indexOf(cNorm) !== -1) {
+        return { tipo: 'nacional', ciudadObj: c };
+      }
+    }
+
+    return null;
+  }
+
+  function ejecutarFlujoCobertura(resultado, porVoz) {
+    esperandoCiudadCobertura = false;
+
+    if (!resultado) {
+      responderAsist(
+        'Para esa ciudad no tenemos cobertura en este momento. Intenta con otra ciudad o dime si estás en Bogotá, una ciudad aledaña o una ciudad principal.',
+        porVoz,
+        false
+      );
+      return;
+    }
+
+    // Abrir pestaña de cobertura
+    var btnMapa = document.getElementById('btnIrMapa');
+    if (btnMapa) btnMapa.click();
+
+    if (resultado.tipo === 'bogota') {
+      var tabReg = document.querySelector('#switchCobertura .liquidOpcion[data-modo="regional"]');
+      if (tabReg) tabReg.click();
+      if (window.resetearCundinamarcaABogota) window.resetearCundinamarcaABogota(true, true);
+
+      var pasosBogota = [
+        { sel: null, label: '', texto: 'Sí llegamos a Bogotá. El domicilio vale ' + formatearPesos(resultado.tarifa) + ' pesos.' },
+        { sel: '#btnUsarUbicacion', label: '1. Mi Ubicación', texto: 'Toca el botón rojo "Mi Ubicación" para detectarla automáticamente.' },
+        { sel: '#btnDireccionManual', label: '2. Quiero armarla', texto: 'O toca el botón verde "Quiero armarla" para ingresarla paso a paso.' },
+        { sel: '#direccionFinal', label: 'O escríbela aquí', texto: 'Si prefieres escribirla, toca este cuadro de texto.' },
+        { sel: '#btnValidarDir', label: '3. Validar', texto: 'Cuando esté lista, toca el botón azul "Validar".' },
+        { sel: '#botonesExternos .btnWa', label: '4. Pedir por WhatsApp', texto: 'Si es válida, toca "Pedir por WhatsApp". Si no, te esperamos en nuestros almacenes.' }
+      ];
+
+      agregarMsg(pasosBogota.map(function (p) { return p.texto; }).join(' '), 'bot');
+      minimizarABurbuja();
+      scrollPrevioMuestra = window.scrollY;
+      enModoGuia = true;
+
+      setTimeout(function () {
+        hablarYMostrarNubePorFrases(pasosBogota, porVoz, function () {
+          limpiarGuiaVisual(true);
+        });
+      }, 280);
+      return;
+    }
+
+    if (resultado.tipo === 'cundi') {
+      var tabRegC = document.querySelector('#switchCobertura .liquidOpcion[data-modo="regional"]');
+      if (tabRegC) tabRegC.click();
+
+      setTimeout(function () {
+        if (window.activarGrupoCundi) window.activarGrupoCundi(resultado.grupoIdx);
+        setTimeout(function () {
+          if (window.seleccionarMunicipioCundi) window.seleccionarMunicipioCundi(resultado.muni.id);
+        }, 220);
+      }, 180);
+
+      var tarifaC = resultado.muni.tarifa || resultado.grupo.tarifa || 0;
+      var msgCundi =
+        'Para ' + resultado.muni.nombre + ' tenemos cobertura en la zona "' + resultado.grupo.nombre + '", ' +
+        'vale ' + formatearPesos(tarifaC) + ' pesos. ' +
+        (resultado.grupo.minimo > 0 ? 'El pedido mínimo es de ' + formatearPesos(resultado.grupo.minimo) + ' pesos.' : '').trim();
+      responderAsist(msgCundi, porVoz, true, true);
+      setTimeout(function () {
+        var duracionTotal = mostrarNubeSola(msgCundi, 3600) || 4000;
+        focoTimerSeq.push(setTimeout(function () {
+          ejecutarSecuenciaGuia([
+            { sel: '#botonesExternos .btnWa, #botonesExternos', label: 'Pedir por WhatsApp', texto: 'Toca aquí en "Pedir por WhatsApp" para continuar.', delay: 0, dur: 3800 }
+          ]);
+        }, duracionTotal + 150));
+      }, 220);
+      return;
+    }
+
+    if (resultado.tipo === 'nacional') {
+      var tabNac = document.querySelector('#switchCobertura .liquidOpcion[data-modo="nacional"]');
+      if (tabNac) tabNac.click();
+
+      setTimeout(function () {
+        if (window.seleccionarCiudadNacional) window.seleccionarCiudadNacional(resultado.ciudadObj.id);
+        var bloqueNac = document.getElementById('bloqueNacional');
+        if (bloqueNac && typeof autoScrollAlDesplegar === 'function') {
+          autoScrollAlDesplegar(bloqueNac);
+        }
+      }, 320);
+
+      var c = resultado.ciudadObj;
+      var msgNac =
+        'Para ' + c.ciudad + ' tenemos cobertura nacional, vale ' + formatearPesos(c.tarifa) + ' pesos, ' +
+        'esos pedidos salen el ' + c.diaParte + ' y llegan ' + c.diaLlega + '.';
+      responderAsist(msgNac, porVoz, true, true);
+      setTimeout(function () {
+        var duracionTotal = mostrarNubeSola(msgNac, 3600) || 4000;
+        focoTimerSeq.push(setTimeout(function () {
+          ejecutarSecuenciaGuia([
+            { sel: '#botonesExternos .btnWa, #botonesExternos', label: 'Pedir por WhatsApp', texto: 'Toca aquí en "Pedir por WhatsApp" para continuar.', delay: 0, dur: 3800 }
+          ]);
+        }, duracionTotal + 150));
+      }, 220);
+    }
+  }
+
+  function procesarConsulta(texto, porVoz) {
+    var q = String(texto || '').trim();
+    if (!q) return;
+    agregarMsg(q, 'user');
+
+    var base = normalizarSimple(q);
+
+    // 1. Si el asistente estaba esperando la ciudad
+    if (esperandoCiudadCobertura) {
+      if (window.MapaApp && window.MapaApp.cargarZonasSiHaceFalta) {
+        window.MapaApp.cargarZonasSiHaceFalta();
+      }
+      var resCiudad = buscarCoberturaPorTexto(base);
+      if (resCiudad) {
+        ejecutarFlujoCobertura(resCiudad, porVoz);
+      } else {
+        // Espera breve por si las zonas apenas estaban terminando de cargar
+        setTimeout(function () {
+          var reintento = buscarCoberturaPorTexto(base);
+          ejecutarFlujoCobertura(reintento, porVoz);
+        }, 700);
+      }
+      return;
+    }
+
+    // 2. Detectar intención de domicilio / envío / cobertura
+    var pideDomicilio = /\b(domicilio|domicilios|envio|envios|enviar|envian|pueden enviar|cobertura|llegar|llegan|despacho|despachan|donde envian)\b/.test(base);
+    var datosMapaActuales = (window.MapaApp && window.MapaApp.obtenerDatosCargados)
+      ? window.MapaApp.obtenerDatosCargados()
+      : { zonas: [], cundinamarca: [], nacionales: [] };
+    var zonasListas = (datosMapaActuales.cundinamarca && datosMapaActuales.cundinamarca.length > 0) ||
+                      (datosMapaActuales.nacionales && datosMapaActuales.nacionales.length > 0);
+    var resDirecto = buscarCoberturaPorTexto(base);
+
+    if (pideDomicilio || resDirecto || (!zonasListas && /\b(bogota|chia|cajica|zipaquira|soacha|cota|funza|mosquera|madrid|facatativa|medellin|cali|barranquilla|cartagena|bucaramanga|pereira|manizales|ibague|cucuta|santa marta|villavicencio)\b/.test(base))) {
+      if (window.MapaApp && window.MapaApp.cargarZonasSiHaceFalta) {
+        window.MapaApp.cargarZonasSiHaceFalta();
+      }
+      if (resDirecto) {
+        ejecutarFlujoCobertura(resDirecto, porVoz);
+      } else if (!zonasListas) {
+        // Espera a que terminen de cargar las zonas desde Inicio antes de responder
+        var intentos = 0;
+        var timerEsperaZonas = setInterval(function () {
+          intentos++;
+          var resRetry = buscarCoberturaPorTexto(base);
+          var dm = (window.MapaApp && window.MapaApp.obtenerDatosCargados) ? window.MapaApp.obtenerDatosCargados() : null;
+          var yaCargo = dm && ((dm.cundinamarca && dm.cundinamarca.length > 0) || (dm.nacionales && dm.nacionales.length > 0));
+          if (resRetry) {
+            clearInterval(timerEsperaZonas);
+            ejecutarFlujoCobertura(resRetry, porVoz);
+          } else if (yaCargo || intentos >= 15) {
+            clearInterval(timerEsperaZonas);
+            if (pideDomicilio) {
+              esperandoCiudadCobertura = true;
+              responderAsist('¿Dónde está ubicado? Presione el botón azul y diga la ciudad donde se encuentra.', porVoz, false);
+            } else {
+              ejecutarFlujoCobertura(null, porVoz);
+            }
+          }
+        }, 300);
+      } else {
+        esperandoCiudadCobertura = true;
+        responderAsist('¿Dónde está ubicado? Presione el botón azul y diga la ciudad donde se encuentra.', porVoz, false);
+      }
+      return;
+    }
+    // 2.5. Si pregunta directamente por el catálogo -> abre y hace tour
+    if (/\b(catalogo|ver catalogo|como funciona el catalogo|como uso el catalogo)\b/.test(base) && !/\b(pavo|pechuga|pernil|pato|rollo|ala|alas|pierna|muslo|jamon|chorizo|salchicha|hamburguesa)\b/.test(base)) {
+      var btnCatTour = document.getElementById('btnIrCatalogo');
+      if (btnCatTour) btnCatTour.click();
+
+      var pasosCat = [
+        { sel: '#switchModoCatalogo', label: 'Cambiar vista', texto: 'Aquí puedes cambiar entre la Lista Interactiva y el Catálogo en PDF.' },
+        { sel: '#inputBuscarProducto', label: 'Buscador', texto: 'En la lista interactiva puedes buscar cualquier producto escribiendo su nombre aquí.' },
+        { sel: '#accionesPie .btnWa, #accionesPie', label: 'Pedir por WhatsApp', texto: 'Cuando estés listo, toca "Pedir por WhatsApp" para enviarnos tu pedido.' }
+      ];
+
+      agregarMsg(pasosCat.map(function (p) { return p.texto; }).join(' '), 'bot');
+      minimizarABurbuja();
+      scrollPrevioMuestra = window.scrollY;
+      enModoGuia = true;
+
+      setTimeout(function () {
+        hablarYMostrarNubePorFrases(pasosCat, porVoz, function () {
+          limpiarGuiaVisual(true);
+        });
+      }, 320);
+      return;
+    }
+    // 3. Flujo normal de búsqueda de productos
+    var diminutivos = [
+      [/\bpavit[oa]s?\b/g, 'pavo'],
+      [/\bpechuguit[ao]s?\b/g, 'pechuga'],
+      [/\bpernilit[oa]s?\b/g, 'pernil'],
+      [/\bpatit[oa]s?\b/g, 'pato'],
+      [/\brollit[oa]s?\b/g, 'rollo'],
+      [/\bmuslit[oa]s?\b/g, 'muslo'],
+      [/\balit[ao]s?\b/g, 'ala'],
+      [/\bpiernit[ao]s?\b/g, 'pierna'],
+      [/\bhamburguesit[ao]s?\b/g, 'hamburguesa'],
+      [/\bsalchichit[ao]s?\b/g, 'salchicha'],
+      [/\bjamoncit[oa]s?\b/g, 'jamon'],
+      [/\bhorneadit[oa]s?\b/g, 'horneado'],
+      [/\bahumadit[oa]s?\b/g, 'ahumado'],
+      [/\bcrudit[oa]s?\b/g, 'crudo']
+    ];
+    for (var i = 0; i < diminutivos.length; i++) {
+      base = base.replace(diminutivos[i][0], diminutivos[i][1]);
+    }
+
+    var permitidas = [
+      'pavo', 'pechuga', 'pernil', 'pato', 'cerdo', 'rollo', 'tocineta',
+      'muslo', 'ala', 'alas', 'pierna', 'contramuslo', 'muslo', 'ossobuco',
+      'hamburguesa', 'salchicha', 'chorizo', 'jamon', 'mortadela', 'nuggets',
+      'horneado', 'horneada', 'horno', 'ahumado', 'ahumada', 'crudo', 'cruda',
+      'preparado', 'preparada', 'entero', 'entera', 'relleno', 'rellena',
+      'oporto', 'ciruela', 'finas', 'hierbas',
+      'tajado', 'tajada', 'libra', 'kilo', 'paquete',
+      'salsa', 'adobo', 'menu', 'navidad', 'navideno', 'campesina', 
+      'francesa', 'kentucky', 'pimientas', 'cajún', 'cajun', 'orange', 'lemon'
+      , 'ciruelas'
+    ];
+    var vacias = [
+      'hola', 'buenas', 'buenos', 'dias', 'tardes', 'noches', 'quiero', 'quisiera',
+      'busco', 'buscar', 'necesito', 'tienen', 'tienes', 'hay', 'venden', 'vende',
+      'para', 'como', 'donde', 'cuanto', 'cuesta', 'vale', 'precio', 'precios',
+      'por', 'favor', 'me', 'te', 'le', 'un', 'una', 'unos', 'unas', 'el', 'la',
+      'los', 'las', 'de', 'del', 'en', 'con', 'sin', 'que', 'es', 'son', 'al', 'y', 'o',
+      'catalogo', 'producto', 'productos', 'algo', 'mas', 'ver', 'mostrar', 'muestrame'
+    ];
+    var tokens = base.split(/\s+/).filter(Boolean);
+    var encontradas = tokens.filter(function (t) {
+      return permitidas.some(function (p) {
+        return t === p || (t.length >= 4 && (t.indexOf(p) === 0 || p.indexOf(t) === 0));
+      });
+    });
+    // Si la lista fija no coincidió, quita solo las palabras de relleno en vez de mandar toda la frase
+    var sinRelleno = tokens.filter(function (t) {
+      return t.length >= 2 && vacias.indexOf(t) === -1;
+    });
+    var limpia = encontradas.length
+      ? encontradas.join(' ')
+      : (sinRelleno.length ? sinRelleno.join(' ') : q.trim());
+    var limpiaNorm = normalizarSimple(limpia);
+    var btnCat = document.getElementById('btnIrCatalogo');
+    if (btnCat) btnCat.click();
+    if (window.CatalogoApp && window.CatalogoApp.resetearAFiltroTodos) {
+      window.CatalogoApp.resetearAFiltroTodos();
+    }
+    var inputCat = document.getElementById('inputBuscarProducto');
+    if (inputCat) {
+      inputCat.value = limpia;
+      inputCat.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    setTimeout(function () {
+      var tarjetas = document.querySelectorAll('#listaProductosMarco .tarjetaProducto');
+      var respuesta = '';
+
+      if (tarjetas.length > 0) {
+        var tarjetaExacta = null;
+        for (var k = 0; k < tarjetas.length; k++) {
+          var nomEl = tarjetas[k].querySelector('.prodNombre');
+          var nomNorm = nomEl ? normalizarSimple(nomEl.textContent) : '';
+          if (nomNorm === limpiaNorm || nomNorm === base) {
+            tarjetaExacta = tarjetas[k];
+            break;
+          }
+        }
+        var objetivo = tarjetaExacta || (tarjetas.length === 1 ? tarjetas[0] : null);
+        var primeroNom = tarjetas[0].querySelector('.prodNombre');
+        var nombre = objetivo
+          ? (objetivo.querySelector('.prodNombre') ? objetivo.querySelector('.prodNombre').textContent : limpia)
+          : (primeroNom ? primeroNom.textContent : limpia);
+        if (objetivo) {
+          var prodData = (window.CatalogoApp && window.CatalogoApp.obtenerProductoPorNombre)
+            ? window.CatalogoApp.obtenerProductoPorNombre(nombre)
+            : null;
+          if (prodData) {
+            var partes = [];
+            partes.push('Encontré ' + prodData.nombre + ' en el catálogo');
+            if (prodData.categoria) {
+              partes[0] += ', es un producto de ' + prodData.categoria + '.';
+            } else {
+              partes[0] += '.';
+            }
+            if (prodData.precioKg > 0) {
+              partes.push('El kilo vale ' + formatearPesos(prodData.precioKg) + ' pesos.');
+            } else if (prodData.precioPaq > 0) {
+              partes.push('El paquete vale ' + formatearPesos(prodData.precioPaq) + ' pesos.');
+            }
+            if (prodData.descripcion) {
+              var descLimpia = String(prodData.descripcion).trim();
+              if (!/[.!?]$/.test(descLimpia)) descLimpia += '.';
+              partes.push(descLimpia);
+            }
+            if (window.CatalogoApp && window.CatalogoApp.esProductoAgotado && window.CatalogoApp.esProductoAgotado(prodData)) {
+              partes.push('En este momento se encuentra agotado.');
+            }
+            respuesta = partes.join(' ');
+          } else {
+            respuesta = 'Encontré ' + nombre + ' en el catálogo.';
+          }
+        } else {
+          respuesta = 'Encontré ' + tarjetas.length + ' opciones. La primera es ' + nombre + '.';
+        }
+        agregarMsg(respuesta, 'bot');
+        if (porVoz) hablarTexto(respuesta);
+        minimizarABurbuja();
+        if (objetivo) {
+          // 1. Abre el detalle del producto
+          objetivo.click();
+          // 2. Muestra la explicación por pedazos y barre el modal si no cabe en pantalla
+          setTimeout(function () {
+            var duracionTotal = mostrarNubeSola(respuesta, 3200) || 3200;
+            var bodyModal = document.getElementById('bodyDetalleProd');
+            if (bodyModal) hacerBarridoLento(bodyModal, duracionTotal);
+            focoTimerSeq.push(setTimeout(function () {
+              var btnAdd = document.querySelector('#footerDetalleProd .btnPrimarioSheet');
+              if (btnAdd && !btnAdd.disabled) {
+                senalarElemento(btnAdd, '', 4200, 'Toca aquí en "Agregar a la lista" para sumarlo a tu pedido.');
+              }
+            }, duracionTotal + 120));
+          }, 220);
+        } else {
+          // Cuando hay varios resultados (ej. 5 opciones): SÍ muestra la nubecita y hace barrido lento en el catálogo
+          setTimeout(function () {
+            var duracionTotal = mostrarNubeSola(respuesta, 3400) || 3400;
+            var listaCat = document.getElementById('listaProductosMarco');
+            if (listaCat) hacerBarridoLento(listaCat, Math.max(3200, duracionTotal));
+          }, 220);
+        }} else {
+        respuesta = 'Busqué "' + limpia + '" en el catálogo, pero no encontré coincidencias. Intenta con una palabra más corta como pavo, pechuga o pernil.';
+        agregarMsg(respuesta, 'bot');
+        if (porVoz) hablarTexto(respuesta);
+      }
+    }, 600);
+  }
+
+  if (btnEnviar && inputTexto) {
+    btnEnviar.addEventListener('click', function () {
+      procesarConsulta(inputTexto.value, false);
+      inputTexto.value = '';
+    });
+    inputTexto.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        procesarConsulta(inputTexto.value, false);
+        inputTexto.value = '';
+      }
+    });
+  }
+
+  var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var recog = null;
+  var escuchando = false;
+
+  if (SpeechRec && btnMic) {
+    recog = new SpeechRec();
+    recog.lang = 'es-CO';
+    recog.interimResults = false;
+
+    recog.onstart = function () {
+      escuchando = true;
+      btnMic.classList.add('escuchando');
+      estado.textContent = 'Escuchando...';
+    };
+    recog.onend = function () {
+      escuchando = false;
+      btnMic.classList.remove('escuchando');
+      estado.textContent = 'Toca para hablar';
+    };
+    recog.onerror = function () {
+      estado.textContent = 'No te escuché, intenta de nuevo';
+    };
+    recog.onresult = function (e) {
+      var dicho = e.results[0][0].transcript;
+      estado.textContent = 'Entendí: "' + dicho + '"';
+      setTimeout(function () { procesarConsulta(dicho, true); }, 280);
+    };
+    btnMic.addEventListener('click', function () {
+      detenerVoz();
+      if (escuchando) { recog.stop(); }
+      else { try { recog.start(); } catch (err) {} }
+    });
+  } else if (estado) {
+    estado.textContent = 'Voz no disponible en este navegador, usa el teclado';
+    if (filaTeclado) filaTeclado.classList.add('activo');
+  }
+})();
+</script>
+</body>
+</html>
